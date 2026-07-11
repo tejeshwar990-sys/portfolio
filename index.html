@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Tejeshwar, a DGCA-certified Remote Pilot and UAS Build & Maintenance Engineer. Specializing in RPAS operations, multirotor builds, and aeronautical systems.">
+    <title>Tejeshwar | Remote Pilot & UAS Engineer Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4JWKJYH8HV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-4JWKJYH8HV');
+    </script>
+</head>
+<body class="dark-theme">
+    <!-- Background grid & glowing ambient spots -->
+    <div class="bg-grid"></div>
+    <div class="glow-spot spot-1"></div>
+    <div class="glow-spot spot-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo" id="logo-link">
+                TEJESHWAR
+            </a>
+            <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-menu" id="navigation-menu">
+                <ul>
+                    <li><a href="#about" class="nav-link active" id="nav-link-about">About</a></li>
+                    <li><a href="#credentials" class="nav-link" id="nav-link-credentials">Credentials</a></li>
+                    <li><a href="#projects" class="nav-link" id="nav-link-projects">Stealth UAV</a></li>
+                    <li><a href="#experience" class="nav-link" id="nav-link-experience">MRO Internships</a></li>
+                    <li><a href="#skills" class="nav-link" id="nav-link-skills">Skills</a></li>
+                    <li><a href="#contact" class="btn btn-secondary nav-cta" id="nav-link-contact">Contact Me</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge-container" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; align-items: center;">
+                        <span class="hero-badge" id="rpc-badge">
+                            <i class="fa-solid fa-certificate"></i> DGCA-Certified Remote Pilot
+                        </span>
+                        <span class="hero-badge badge-status" style="background-color: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.2); color: var(--success-color);">
+                            <i class="fa-solid fa-circle-check pulse-green" style="margin-right: 4px;"></i> Open to Opportunities
+                        </span>
+                    </div>
+
+                    <h1 class="hero-title" id="main-hero-title">
+                        Navigating the Future of <span class="gradient-text">UAS & Aviation</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        RPC Holder (Small Category RPAS, Rotorcraft) with hands-on expertise in multirotor assembly, flight controller setup, and MRO maintenance. Actively advancing toward Remote Pilot Instructor (RPI) certification.
+                    </p>
+                    <div class="hero-actions" style="justify-content: center;">
+                        <a href="#contact" class="btn btn-primary" id="hero-cta-contact">
+                            Hire Me <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <!-- Recruiters can download the resume directly -->
+                        <a href="assets/Tejeshwar_PS_Resume.pdf" download class="btn btn-outline" id="hero-cta-resume" style="gap: 8px;">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                        </a>
+                    </div>
+                    <!-- Quick Stats Grid with Count-up Target Attributes (Option C) -->
+                    <div class="quick-stats" id="stats-grid">
+                        <div class="stat-card" id="stat-hours">
+                            <span class="stat-num"><span class="counter" data-target="700" data-format="pad4">0000</span></span>
+                            <span class="stat-label">Logged Flight Hours (RPC & TTT)</span>
+                            <span class="stat-sublabel" style="display: block; font-size: 0.65rem; color: var(--text-muted); margin-top: 4px; line-height: 1.3; font-weight: 500;">Awaiting RPI Viva · Actively Logging</span>
+                        </div>
+                        <div class="stat-card" id="stat-rpc">
+                            <span class="stat-num"><span class="counter" data-target="2036" data-decimals="0">0</span></span>
+                            <span class="stat-label">RPC Expiry Year</span>
+                        </div>
+                        <div class="stat-card" id="stat-category">
+                            <span class="stat-num"><span class="counter" data-target="3" data-decimals="0">0</span>+</span>
+                            <span class="stat-label">AME & MRO Internships</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Flight Log Dashboard -->
+        <section class="about-section section-padding" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Profile Summary</span>
+                    <h2 class="section-title">Drone Pilot & Aerospace Technologist</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text-card">
+                        <p class="lead-text">
+                            I am a safety-conscious, DGCA Drone Rules 2021-compliant Remote Pilot with extensive practical multirotor build work—spanning airframe assembly, propulsion integration, and flight controller setup.
+                        </p>
+                        <p>
+                            My aeronautical maintenance background includes intensive internships in AME/MRO complexes, equipping me with deep knowledge of MRO workflows, inspection procedures, and airworthiness documentation. I combine hands-on build skills with professional flight operations to execute precise, safe mission logs.
+                        </p>
+                        <div class="pilot-meta-info">
+                            <div class="meta-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Based in Chennai, Tamil Nadu (Open to relocation across India)</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>tejeshwar990@gmail.com</span>
+                            </div>
+                            <!-- Phone hidden for privacy
+                            <div class="meta-item" style="display: none;">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+91 98843 94503</span>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <!-- Interactive Flight Log Dashboard -->
+                    <div class="flight-dashboard-card" id="flight-dashboard">
+                        <h3 class="card-title"><i class="fa-solid fa-gauge-high"></i> Flight Hours & RPI Progress</h3>
+                        <div class="dashboard-content">
+                            <div class="gauge-wrapper">
+                                <svg class="progress-ring" width="160" height="160">
+                                    <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="70" cx="80" cy="80" />
+                                    <circle class="progress-ring__circle" id="flight-hours-gauge" stroke="var(--accent-color)" stroke-width="10" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80" />
+                                </svg>
+                                <div class="gauge-text">
+                                    <span class="gauge-value" id="total-flight-hours">0700</span>
+                                    <span class="gauge-unit">Total Hrs</span>
+                                </div>
+                            </div>
+                            <div class="hours-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-color rpc-color"></span>
+                                    <div class="breakdown-info">
+                                        <span class="breakdown-title">RPC Rated Flight Time</span>
+                                        <span class="breakdown-value">0430 Hours</span>
+                                    </div>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-color ttt-color"></span>
+                                    <div class="breakdown-info">
+                                        <span class="breakdown-title">TTT / Instructor flights</span>
+                                        <span class="breakdown-value">0230 Hours</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="rpi-progress-bar">
+                                <div class="progress-bar-label">
+                                    <span>RPI Instructor Certification Status</span>
+                                    <span class="status-badge pulse-orange">Viva Pending</span>
+                                </div>
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" id="rpi-progress-bar-fill" data-target-width="80%" style="width: 0%;"></div>
+                                </div>
+                                <p class="progress-note">TTT/Instructor training flights completed. Final viva examination pending.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Hire Me Section -->
+        <section class="why-hire-section section-padding" id="why-hire" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Value Proposition</span>
+                    <h2 class="section-title">Why Hire Me?</h2>
+                </div>
+                <div class="why-hire-grid">
+                    <!-- Card 1: Pilot License -->
+                    <div class="why-hire-card glass-card animate-on-scroll">
+                        <div class="why-hire-icon-wrapper">
+                            <i class="fa-solid fa-helicopter"></i>
+                        </div>
+                        <h3 class="why-hire-title">DGCA Pilot License <span class="green-tick">✅</span></h3>
+                        <p class="why-hire-desc">
+                            Holder of a valid DGCA Remote Pilot Certificate (RPC No. RP202600008947) for Small category rotorcraft. Logged 0700 flight hours with training in safety check-lists, mission planning, and strict compliance with DGCA rules.
+                        </p>
+                    </div>
+                    
+                    <!-- Card 2: MRO Experience -->
+                    <div class="why-hire-card glass-card animate-on-scroll">
+                        <div class="why-hire-icon-wrapper text-teal">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="why-hire-title">MRO & AME Internships <span class="green-tick">✅</span></h3>
+                        <p class="why-hire-desc">
+                            Practical experience working on jet engine components at AI Engineering Services Limited (AIESL) and inspecting Cessna 172P/172S airframes at Government Flying Training School (GFTS) Jakkur. Familiar with safety inspection protocols.
+                        </p>
+                    </div>
+                    
+                    <!-- Card 3: UAV Builder -->
+                    <div class="why-hire-card glass-card animate-on-scroll">
+                        <div class="why-hire-icon-wrapper">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h3 class="why-hire-title">Technical UAV Builder <span class="green-tick">✅</span></h3>
+                        <p class="why-hire-desc">
+                            Led design and manufacturing of a lightweight 3D-printed (LW-PLA) Stealth UAV. Expert in Fusion 360 CAD modeling, weight optimization (3% gyroid infills), EDF propulsion integration, and mechanical 2D thrust vectoring controls.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section class="credentials-section section-padding bg-dark-alt" id="credentials">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Licenses & Training</span>
+                    <h2 class="section-title">Professional Credentials</h2>
+                </div>
+                <div class="credentials-grid">
+                    <!-- Certificate 1 -->
+                    <div class="credential-card glass-card" id="card-rpc-cert" data-pdf="assets/doc_rpc.pdf">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-id-card cred-icon"></i>
+                            <span class="status-badge badge-active">Active License</span>
+                        </div>
+                        <h3 class="cred-title">Remote Pilot Certificate (RPC)</h3>
+                        <p class="cred-number">No. RP202600008947 | Valid till 2036</p>
+                        <ul class="cred-details">
+                            <li><strong>Category:</strong> Small (Rotorcraft RPAS)</li>
+                            <li><strong>Class:</strong> VLOS (Visual Line of Sight)</li>
+                            <li><strong>Issuing RPTO:</strong> Garuda Aerospace Limited (Auth No. 23/2022)</li>
+                            <li><strong>Validity:</strong> 22 May 2036</li>
+                        </ul>
+                    </div>
+                    <!-- Certificate 2 -->
+                    <div class="credential-card glass-card" id="card-rpi-cert">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-graduation-cap cred-icon"></i>
+                            <span class="status-badge badge-pending">Viva Pending</span>
+                        </div>
+                        <h3 class="cred-title">Remote Pilot Instructor (RPI)</h3>
+                        <p class="cred-number">Train the Trainer (TTT) Program</p>
+                        <ul class="cred-details">
+                            <li>Completed all practical flight instructor modules</li>
+                            <li>Logged 2.5 hours of dedicated instructor training flights</li>
+                            <li>Demonstrated expertise in teaching standard operating procedures</li>
+                            <li>Awaiting final board viva voce evaluation</li>
+                        </ul>
+                    </div>
+                    <!-- Certificate 3 (Composite Workshop) -->
+                    <div class="credential-card glass-card" id="card-composite-workshop" data-pdf="assets/doc_composite.pdf">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-layer-group cred-icon"></i>
+                            <span class="status-badge badge-workshop">Aerospace Symposium</span>
+                        </div>
+                        <h3 class="cred-title">Composite Workshop</h3>
+                        <p class="cred-number">FLIGHT '25 Aerospace Symposium</p>
+                        <ul class="cred-details">
+                            <li>Hands-on training on aerospace composite manufacturing & structural layout</li>
+                            <li><strong>Host:</strong> Madras Institute of Technology (MIT), Anna University</li>
+                            <li><strong>Date:</strong> 5th & 6th April 2025</li>
+                        </ul>
+                    </div>
+                    <!-- Certificate 4 (NDT Workshop) -->
+                    <div class="credential-card glass-card" id="card-ndt-workshop" data-pdf="assets/doc_ndt.pdf">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-magnifying-glass-chart cred-icon"></i>
+                            <span class="status-badge badge-workshop">Aerospace Symposium</span>
+                        </div>
+                        <h3 class="cred-title">Non-destructive testing (NDT) Workshop</h3>
+                        <p class="cred-number">FLIGHT '25 Aerospace Symposium</p>
+                        <ul class="cred-details">
+                            <li>Learned aviation Non-Destructive Testing (NDT) inspection methodologies</li>
+                            <li><strong>Host:</strong> Madras Institute of Technology (MIT), Anna University</li>
+                            <li><strong>Date:</strong> 5th & 6th April 2025</li>
+                        </ul>
+                    </div>
+                    <!-- Certificate 4 (MH Cockpit Aviation) -->
+                    <div class="credential-card glass-card" id="card-mhcockpit-cert" data-pdf="assets/doc_gender.pdf">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-people-group cred-icon"></i>
+                            <span class="status-badge badge-completed">Completed</span>
+                        </div>
+                        <h3 class="cred-title">Gender Sensitisation & Awareness</h3>
+                        <p class="cred-number">MH Cockpit Aviation | 30 Hours Course</p>
+                        <ul class="cred-details">
+                            <li>Trained in workspace cultural sensitivity and team dynamics in aviation</li>
+                            <li>Coursework duration: 30 hours of structured training</li>
+                            <li><strong>Period:</strong> 06 March 2023 — 18 April 2023</li>
+                            <li><strong>Issuer:</strong> MH Cockpit Aviation, Chennai</li>
+                        </ul>
+                    </div>
+                    <!-- Certificate 5 (VISTAS TYCOON '24) -->
+                    <div class="credential-card glass-card" id="card-tycoon-symp" data-pdf="assets/doc_tycoon.pdf">
+                        <div class="cred-icon-header">
+                            <i class="fa-solid fa-award cred-icon"></i>
+                            <span class="status-badge badge-participation">Participation</span>
+                        </div>
+                        <h3 class="cred-title">TYCOON '24 Management Symposium</h3>
+                        <p class="cred-number">Vels University (VISTAS)</p>
+                        <ul class="cred-details">
+                            <li>Participated in the university-level business management symposium</li>
+                            <li>Hosted by Department of MBA, School of Management Studies</li>
+                            <li><strong>Date:</strong> 4th April 2024</li>
+                            <li><strong>Institution:</strong> Vels Institute of Science, Technology & Advanced Studies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UAV Build & Projects Section -->
+        <section class="projects-section section-padding" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">UAV Build & Technical Projects</span>
+                    <h2 class="section-title">Final Year Capstone Project</h2>
+                </div>
+                <div class="project-featured glass-card" id="featured-stealth-uav">
+                    <div class="project-image-box">
+                        <div class="project-media-container">
+                            <img src="assets/stealth_uav.jpg" alt="Stealth UAV Concept Design Rendering" class="project-img active" id="project-hero-image">
+                            <div class="project-video-wrapper" id="project-video-wrapper" style="display: none;">
+                                <!-- Replace "dQw4w9WgXcQ" with your YouTube video ID after uploading -->
+                                <iframe id="project-video-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <div class="project-overlay">
+                                <span class="project-tag"><i class="fa-solid fa-microchip"></i> Concept Design & Prototype</span>
+                                <span class="project-role"><i class="fa-solid fa-people-group"></i> Team Lead</span>
+                            </div>
+                        </div>
+                        <div class="project-thumbnails">
+                            <div class="thumb-item active" data-type="image" data-src="assets/stealth_uav.jpg">
+                                <img src="assets/stealth_uav.jpg" alt="Concept Design Rendering">
+                            </div>
+                            <div class="thumb-item" data-type="image" data-src="assets/stealth_uav_beach.jpg">
+                                <img src="assets/stealth_uav_beach.jpg" alt="Beach Flight Inspection">
+                            </div>
+                            <!-- Video 1 (YouTube Short Embed) -->
+                            <div class="thumb-item video-thumb" data-type="video" data-src="https://www.youtube.com/embed/fFX-iTLMTro?enablejsapi=1">
+                                <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+                                <img src="assets/stealth_uav_beach.jpg" alt="Flight Video 1 Preview">
+                            </div>
+                            <!-- Video 2 (YouTube Short Embed) -->
+                            <div class="thumb-item video-thumb" data-type="video" data-src="https://www.youtube.com/embed/VwtMxDT1YuM?enablejsapi=1">
+                                <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+                                <img src="assets/stealth_uav.jpg" alt="Flight Video 2 Preview">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-title">Stealth UAV — 3D Printed Concept Drone</h3>
+                        <p class="project-desc">
+                            Led a multidisciplinary student team through the concept design, CAD modeling, structural optimization, additive manufacturing, and flight testing of a stealth concept airframe.
+                        </p>
+                        <!-- Interactive specs tabs -->
+                        <div class="specs-tab-container">
+                            <div class="specs-tabs">
+                                <button class="spec-tab-btn active" data-tab="airframe" id="btn-tab-airframe">Structure</button>
+                                <button class="spec-tab-btn" data-tab="propulsion" id="btn-tab-propulsion">Propulsion</button>
+                                <button class="spec-tab-btn" data-tab="control" id="btn-tab-control">Control</button>
+                            </div>
+                            <div class="specs-tab-content">
+                                <div class="tab-pane active" id="tab-airframe">
+                                    <ul class="spec-list">
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>CAD Designed:</strong> Modeled entirely in Fusion 360 using aerodynamic scripts</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Material:</strong> LW-PLA (Lightweight PLA) 3D printed airframe</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Infill:</strong> 3% Gyroid infill optimization for maximum structural rigidity at minimal weight</li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane" id="tab-propulsion">
+                                    <ul class="spec-list">
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Powerplant:</strong> Dual 40mm 5000KV Electric Ducted Fans (EDF)</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Total Thrust:</strong> ~1000g combined static thrust</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>All-Up Weight:</strong> 704g including LiPo pack</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Thrust-to-Weight:</strong> Highly agile flight power characteristics</li>
+                                    </ul>
+                                </div>
+                                <div class="tab-pane" id="tab-control">
+                                    <ul class="spec-list">
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Thrust Vectoring:</strong> Manual 2D mechanical thrust vectoring assembly</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Actuation:</strong> High-speed metal-gear servos for enhanced control authority</li>
+                                        <li><i class="fa-solid fa-chevron-right text-accent"></i> <strong>Testing:</strong> Supervised flight testing, manual tuning, and safety evaluation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aviation Maintenance Internships Section -->
+        <section class="experience-section section-padding bg-dark-alt" id="experience">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Hands-on Aviation Training</span>
+                    <h2 class="section-title">Aviation Maintenance Internships</h2>
+                </div>
+                <div class="timeline" id="internship-timeline">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item left animate-on-scroll" id="timeline-gfts">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card" data-pdf="assets/doc_jakkur.pdf">
+                            <span class="timeline-date">01st July — 15th July 2024</span>
+                            <h3 class="timeline-title">Aircraft Maintenance Engineering (AME) Intern</h3>
+                            <h4 class="timeline-company">Government Flying Training School (GFTS)</h4>
+                            <p class="timeline-location"><i class="fa-solid fa-location-dot"></i> Jakkur Aerodrome, Bengaluru</p>
+                            <p style="font-size: 0.8rem; color: var(--accent-color); margin-bottom: 12px; font-weight: 600;">Reg No. 22153154 (VISTAS)</p>
+                            <ul class="timeline-bullets">
+                                <li>Completed intensive training in General Aircraft Maintenance and Flight Avionics.</li>
+                                <li>Assisted in pre-flight, post-flight, and scheduled maintenance inspection checks.</li>
+                                <li>Worked on general aviation airframes: Cessna 172P (fitted with Lycoming O-320-D2J engine) and Cessna 172S (fitted with Lycoming IO-360-L2A engine).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item right animate-on-scroll" id="timeline-aiesl">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card" data-pdf="assets/doc_aiesl.pdf">
+                            <span class="timeline-date">Jan — Feb 2025</span>
+                            <h3 class="timeline-title">MRO Internship — Component Overhaul Division</h3>
+                            <h4 class="timeline-company">AI Engineering Services Limited (AIESL)</h4>
+                            <p class="timeline-location"><i class="fa-solid fa-location-dot"></i> MRO Complex, Trivandrum</p>
+                            <ul class="timeline-bullets">
+                                <li>Familiarized with Wheels & Brakes workshop and structural repair methodologies.</li>
+                                <li>Gained exposure to Aircraft Store operations and inventory control standards.</li>
+                                <li>Studied commercial MRO workflow, quality assurance, and inspection protocols.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section class="skills-section section-padding" id="skills">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Expertise & Tools</span>
+                    <h2 class="section-title">Technical Skill Matrix</h2>
+                </div>
+                <div class="skills-grid" id="skills-matrix">
+                    <!-- Skill Card 1 -->
+                    <div class="skill-card glass-card animate-on-scroll" id="skill-card-ops">
+                        <div class="skill-icon-box"><i class="fa-solid fa-plane-departure"></i></div>
+                        <h3 class="skill-category">UAS/Drone Operations</h3>
+                        <ul class="skill-list">
+                            <li>VLOS Flight Operations</li>
+                            <li>Pre-flight & Post-flight Inspection</li>
+                            <li>Drone Rules 2021 Compliance</li>
+                            <li>Small Category RPAS Operations</li>
+                        </ul>
+                    </div>
+                    <!-- Skill Card 2 -->
+                    <div class="skill-card glass-card animate-on-scroll" id="skill-card-build">
+                        <div class="skill-icon-box"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3 class="skill-category">Build & Hardware</h3>
+                        <ul class="skill-list">
+                            <li>Multirotor UAV Assembly</li>
+                            <li>Flight Controller Configuration</li>
+                            <li>GPS & SBUS/iBUS Integration</li>
+                            <li>LiPo Power Management Systems</li>
+                            <li>3D Printing (LW-PLA, PLA)</li>
+                        </ul>
+                    </div>
+                    <!-- Skill Card 3 -->
+                    <div class="skill-card glass-card animate-on-scroll" id="skill-card-mro">
+                        <div class="skill-icon-box"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <h3 class="skill-category">Aviation Maintenance</h3>
+                        <ul class="skill-list">
+                            <li>Aircraft Inspection Procedures</li>
+                            <li>MRO Division Workflow</li>
+                            <li>Airworthiness Documentation</li>
+                            <li>General Aviation Avionics Check</li>
+                        </ul>
+                    </div>
+                    <!-- Skill Card 4 -->
+                    <div class="skill-card glass-card animate-on-scroll" id="skill-card-software">
+                        <div class="skill-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="skill-category">Software & Scripting</h3>
+                        <ul class="skill-list">
+                            <li>Fusion 360 (CAD Modeling)</li>
+                            <li>Python (Airfoil & Coordinate Scripting)</li>
+                            <li>Arduino Nano Microcontrollers</li>
+                            <li>Microsoft Office Suite</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Education Details Nested inside skills/education segment -->
+                <div class="education-block glass-card animate-on-scroll" id="education-card">
+                    <h3 class="edu-heading"><i class="fa-solid fa-graduation-cap"></i> Academic Foundations</h3>
+                    <div class="education-row">
+                        <div class="edu-item">
+                            <span class="edu-date">2022 — 2025</span>
+                            <h4 class="edu-degree">B.Sc. Aeronautical Science</h4>
+                            <p class="edu-school">Vels Institute of Science, Technology & Advanced Studies (VISTAS), Chennai</p>
+                        </div>
+                        <div class="edu-item">
+                            <span class="edu-date">2021 — 2022</span>
+                            <h4 class="edu-degree">12th Grade — Biology with Mathematics</h4>
+                            <p class="edu-school">The National IT International Matriculation Higher Secondary School, Chennai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section section-padding bg-dark-alt" id="contact">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Let's Connect</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info-panel" id="contact-info">
+                        <h3>Let's collaborate on drone technologies or aviation maintenance projects.</h3>
+                        <p class="contact-intro-text">
+                            I am open to flight operations roles, RPI/instructor opportunities, UAS research & development, and aviation MRO roles across India.
+                        </p>
+                        <div class="contact-links">
+                            <a href="mailto:tejeshwar990@gmail.com" class="contact-link-item" id="link-email">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div class="contact-link-text">
+                                    <span class="link-label">Email Me</span>
+                                    <span class="link-val">tejeshwar990@gmail.com</span>
+                                </div>
+                            </a>
+                            <!-- Phone hidden for privacy
+                            <!-- <a href="tel:+919884394503" class="contact-link-item" id="link-phone">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div class="contact-link-text">
+                                    <span class="link-label">Call Me</span>
+                                    <span class="link-val">+91 98843 94503</span>
+                                </div>
+                            </a> -->
+                             <a href="https://www.linkedin.com/in/tejeshwar-ps" target="_blank" rel="noopener noreferrer" class="contact-link-item" id="link-linkedin">
+                                 <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                                 <div class="contact-link-text">
+                                     <span class="link-label">LinkedIn</span>
+                                     <span class="link-val">linkedin.com/in/tejeshwar-ps</span>
+                                 </div>
+                             </a>
+                            <div class="contact-link-item" id="link-location">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="contact-link-text">
+                                    <span class="link-label">Location</span>
+                                    <span class="link-val">Chennai, Tamil Nadu, India</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <div class="contact-form-panel glass-card" id="contact-form-box">
+                        <form id="portfolio-contact-form" action="https://api.web3forms.com/submit" method="POST">
+                            <!-- Put your Web3Forms Access Key here -->
+                            <input type="hidden" name="access_key" value="2006545b-3482-4042-9cb2-66da6fd77efe">
+                            <div class="form-group">
+                                <label for="form-name">Name</label>
+                                <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">Email Address</label>
+                                <input type="email" id="form-email" name="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" name="subject" placeholder="Project collaboration..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                                Send Message <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                            <div class="form-status-msg" id="form-status"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <p class="copyright">&copy; 2026 Tejeshwar. All Rights Reserved. Built with passion for aviation.</p>
+            <div class="footer-socials">
+                 <a href="https://www.linkedin.com/in/tejeshwar-ps" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:tejeshwar990@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Document Viewer Modal -->
+    <div id="doc-viewer-modal" class="doc-modal">
+        <div class="doc-modal-content">
+            <div class="doc-modal-header">
+                <h3 id="doc-viewer-title">Credential Document</h3>
+                <button id="close-doc-btn" class="close-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="doc-modal-body">
+                <iframe id="doc-viewer-frame" src="" frameborder="0"></iframe>
+            </div>
+            <div class="doc-modal-footer">
+                <a id="doc-fallback-link" href="" target="_blank" class="btn btn-secondary btn-sm" style="padding: 8px 16px; font-size: 0.85rem;">
+                    <i class="fa-solid fa-up-right-from-square"></i> Open in New Tab
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
