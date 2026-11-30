@@ -1,0 +1,107 @@
+---
+import DroneCanvas from './DroneCanvas.astro';
+---
+
+<section
+  id="hero"
+  class="relative min-h-[200vh] bg-navy pt-[5.75rem] overflow-x-clip"
+>
+  <!-- Subtle Aviation Grid Backdrop -->
+  <div
+    class="absolute inset-0 opacity-[0.035] pointer-events-none"
+    style="background-image: linear-gradient(#F0F2F5 1px, transparent 1px), linear-gradient(90deg, #F0F2F5 1px, transparent 1px); background-size: 64px 64px;"
+  ></div>
+
+  <!-- Sticky Viewport Frame: Macro 3D Drone Arm & Motor sits BEHIND the words -->
+  <div class="sticky top-[5.75rem] h-[calc(100vh-5.75rem)] w-full overflow-hidden flex items-center">
+    <!-- Full-Bleed Macro 3D Arm & Motor Canvas Behind Text -->
+    <DroneCanvas />
+
+    <!-- Readability Gradient Scrim (keeps Navy on the left behind text, transparent over motor on right) -->
+    <div
+      class="absolute inset-0 pointer-events-none z-[1]"
+      style="background: linear-gradient(90deg, rgba(15, 26, 48, 0.88) 0%, rgba(27, 42, 74, 0.58) 48%, rgba(27, 42, 74, 0.15) 100%);"
+    ></div>
+
+    <!-- Bottom Vertical Feather into Navy so CloudDivider transitions with zero seam -->
+    <div
+      class="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-[2]"
+      style="background: linear-gradient(180deg, rgba(27, 42, 74, 0) 0%, #1B2A4A 100%);"
+    ></div>
+
+    <!-- Foreground Typography & CTAs -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+      <div class="max-w-2xl space-y-6">
+        <!-- Status Badges -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wide text-cloud uppercase">
+            <svg class="w-3.5 h-3.5 text-aspen" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            DGCA-Certified Remote Pilot
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aspen/15 backdrop-blur-md border border-aspen/30 text-xs font-semibold tracking-wide text-aspen-light">
+            <span class="w-2 h-2 rounded-full bg-aspen animate-pulse"></span>
+            Open to Travel Across India
+          </span>
+        </div>
+
+        <h1
+          id="hero-bubble-heading"
+          class="bubble-text font-display text-4xl sm:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight cursor-default select-none"
+          data-bubble-radius="115"
+          data-bubble-scale="0.34"
+          data-bubble-lift="7"
+        >
+          Precision Flight.<br />
+          <span class="text-aspen">UAS Engineering</span> &amp; Operations.
+        </h1>
+
+        <p class="text-base sm:text-lg text-cloud/85 max-w-xl leading-relaxed">
+          DGCA-certified Remote Pilot (<strong class="text-white font-semibold">RPC Holder</strong>, Small Category RPAS) with 250+ flight hours on DJI enterprise platforms across mapping, mine survey, and power line inspection. Hands-on UAV builder &amp; aviation maintenance technologist.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-aspen hover:bg-aspen-hover text-white font-semibold text-sm tracking-wide transition-all shadow-lg shadow-aspen/25 hover:-translate-y-0.5"
+          >
+            Hire Me
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            class="doc-trigger inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-semibold text-sm tracking-wide transition-all hover:-translate-y-0.5 cursor-pointer"
+            data-pdf="/assets/Tejeshwar_PS_Resume.pdf"
+            data-title="Tejeshwar — Resume"
+          >
+            <svg class="w-4 h-4 text-aspen-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            View Resume
+          </button>
+        </div>
+
+        <!-- Quick Enterprise Metrics -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-white">250+</div>
+            <div class="text-xs text-cloud/70 mt-0.5">Enterprise Flight Hrs</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-aspen">2036</div>
+            <div class="text-xs text-cloud/70 mt-0.5">DGCA RPC Validity</div>
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">Multirotor &amp; Fixed-Wing</div>
+            <div class="text-xs text-cloud/70 mt-0.5">Small RPAS · VLOS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

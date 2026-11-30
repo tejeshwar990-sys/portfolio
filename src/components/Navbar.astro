@@ -1,0 +1,93 @@
+---
+---
+
+<header
+  id="main-navbar"
+  class="fixed top-7 left-0 w-full z-40 transition-all duration-300 border-b border-white/20 bg-navy/50 backdrop-blur-xl shadow-[0_8px_32px_rgba(15,26,48,0.3),inset_0_1px_0_rgba(255,255,255,0.2)]"
+>
+  <!-- Subtle glossy top sheen -->
+  <div class="absolute inset-0 bg-gradient-to-b from-white/[0.10] via-white/[0.02] to-transparent pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a
+      href="#hero"
+      class="font-display font-bold text-xl tracking-wider text-white flex items-center gap-2.5 group"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-aspen group-hover:scale-125 transition-transform"></span>
+      <span class="bubble-text">TEJESHWAR</span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden text-cloud hover:text-aspen transition-colors p-2"
+      aria-label="Toggle navigation menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#about" class="nav-item bubble-text text-sm font-medium text-cloud/80 hover:text-white transition-colors">About</a>
+      <a href="#experience" class="nav-item bubble-text text-sm font-medium text-cloud/80 hover:text-white transition-colors">Experience</a>
+      <a href="#projects" class="nav-item bubble-text text-sm font-medium text-cloud/80 hover:text-white transition-colors">College Project</a>
+      <a href="#credentials" class="nav-item bubble-text text-sm font-medium text-cloud/80 hover:text-white transition-colors">Credentials</a>
+      <a href="#skills" class="nav-item bubble-text text-sm font-medium text-cloud/80 hover:text-white transition-colors">Skills</a>
+      <a
+        href="#contact"
+        class="px-5 py-2.5 rounded-lg bg-aspen hover:bg-aspen-hover text-white text-sm font-semibold transition-all shadow-sm hover:shadow-aspen/25"
+      >
+        Contact Me
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-white/10 px-6 py-4 space-y-3">
+    <a href="#about" class="block text-sm font-medium text-cloud/85 hover:text-aspen py-1.5">About</a>
+    <a href="#experience" class="block text-sm font-medium text-cloud/85 hover:text-aspen py-1.5">Experience</a>
+    <a href="#projects" class="block text-sm font-medium text-cloud/85 hover:text-aspen py-1.5">College Project</a>
+    <a href="#credentials" class="block text-sm font-medium text-cloud/85 hover:text-aspen py-1.5">Credentials</a>
+    <a href="#skills" class="block text-sm font-medium text-cloud/85 hover:text-aspen py-1.5">Skills</a>
+    <a
+      href="#contact"
+      class="block w-full text-center px-4 py-2.5 rounded-lg bg-aspen text-white text-sm font-semibold mt-2"
+    >
+      Contact Me
+    </a>
+  </div>
+</header>
+
+<script>
+  import { onVaultReady } from '../utils/vault';
+
+  onVaultReady(() => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const navbar = document.getElementById('main-navbar');
+
+    btn?.addEventListener('click', () => {
+      menu?.classList.toggle('hidden');
+    });
+
+    menu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => menu.classList.add('hidden'));
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!navbar) return;
+        if (window.scrollY > 40) {
+          navbar.classList.add('bg-navy-dark/70', 'shadow-xl');
+          navbar.classList.remove('bg-navy/50');
+        } else {
+          navbar.classList.remove('bg-navy-dark/70', 'shadow-xl');
+          navbar.classList.add('bg-navy/50');
+        }
+      },
+      { passive: true }
+    );
+  });
+</script>

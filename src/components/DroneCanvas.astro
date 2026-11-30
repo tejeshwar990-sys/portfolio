@@ -1,0 +1,1043 @@
+---
+---
+
+<div id="drone-canvas-wrapper" class="absolute inset-0 w-full h-full pointer-events-none">
+  <canvas id="drone-webgl-canvas" class="w-full h-full block outline-none"></canvas>
+</div>
+
+<script>
+  import * as THREE from 'three';
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onVaultReady } from '../utils/vault';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  onVaultReady(() => {
+    const canvas = document.getElementById('drone-webgl-canvas') as HTMLCanvasElement | null;
+    const wrapper = document.getElementById('drone-canvas-wrapper');
+
+    if (canvas && wrapper) {
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x131f38, 0.048);
+
+    const width = wrapper.clientWidth || window.innerWidth;
+    const height = wrapper.clientHeight || window.innerHeight;
+
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 60);
+    camera.position.set(1.70, 1.24, 3.12);
+    camera.lookAt(0.12, 0.08, 0.0);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    // =========================================================================
+    // NEUTRAL AEROSPACE STUDIO HDRI ENVIRONMENT
+    // =========================================================================
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x0b111e);
+
+    const softboxTop = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 14),
+      new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide })
+    );
+    softboxTop.position.set(2, 8, 2);
+    softboxTop.lookAt(0, 0, 0);
+    envScene.add(softboxTop);
+
+    const softboxSide = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 6),
+      new THREE.MeshBasicMaterial({ color: 0x64748b, side: THREE.DoubleSide })
+    );
+    softboxSide.position.set(-6, 1.5, 3);
+    softboxSide.lookAt(0, 0, 0);
+    envScene.add(softboxSide);
+
+    const softboxRim = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 4),
+      new THREE.MeshBasicMaterial({ color: 0xcbd5e1, side: THREE.DoubleSide })
+    );
+    softboxRim.position.set(4, 2, -6);
+    softboxRim.lookAt(0, 0, 0);
+    envScene.add(softboxRim);
+
+    scene.environment = pmremGenerator.fromScene(envScene, 0.04).texture;
+    pmremGenerator.dispose();
+
+    // Studio Balanced Wrap-Around Lighting (eliminates harsh underside arm shadows)
+    scene.add(new THREE.AmbientLight(0xdbe4f0, 0.48));
+    scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x64748b, 0.85));
+
+    const keyLight = new THREE.DirectionalLight(0xf8fafc, 2.2);
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x94a3b8, 1.5);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
+
+    const underFill = new THREE.DirectionalLight(0x94a3b8, 1.25);
+    underFill.position.set(-1.5, -3.5, 3.8);
+    scene.add(underFill);
+
+    // =========================================================================
+    // FINE MICRO-SCALE PBR TEXTURES
+    // =========================================================================
+    function createFineCarbonTexture() {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d')!;
+      ctx.fillStyle = '#0c0f14';
+      ctx.fillRect(0, 0, size, size);
+      const step = 8;
+      for (let y = 0; y < size; y += step) {
+        for (let x = 0; x < size; x += step) {
+          const isAlt = ((x / step) + (y / step)) % 2 === 0;
+          ctx.fillStyle = isAlt ? '#171c26' : '#0b0e13';
+          ctx.fillRect(x, y, step - 1, step - 1);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(18, 18);
+      return tex;
+    }
+
+    function createEnameledCopperTexture() {
+      const size = 128;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d')!;
+      for (let y = 0; y < size; y += 3) {
+        ctx.fillStyle = y % 6 === 0 ? '#6e3211' : '#9a4a1a';
+        ctx.fillRect(0, y, size, 2);
+        ctx.fillStyle = '#b8632c';
+        ctx.fillRect(0, y + 1, size, 1);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 10);
+      return tex;
+    }
+
+    function createCloudTexture() {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d')!;
+      const grad = ctx.createRadialGradient(size / 2, size / 2, 12, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, 'rgba(240, 242, 245, 0.28)');
+      grad.addColorStop(0.45, 'rgba(148, 163, 184, 0.12)');
+      grad.addColorStop(1, 'rgba(27, 42, 74, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createCrispSnowTexture() {
+      const size = 64;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d')!;
+      const grad = ctx.createRadialGradient(size / 2, size / 2, 1, size / 2, size / 2, size / 2);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+      grad.addColorStop(0.35, 'rgba(240, 242, 245, 0.6)');
+      grad.addColorStop(1, 'rgba(240, 242, 245, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const carbonTex = createFineCarbonTexture();
+    const copperTex = createEnameledCopperTexture();
+    const cloudTex = createCloudTexture();
+    const snowTex = createCrispSnowTexture();
+
+    // =========================================================================
+    // SUBTLE VOLUMETRIC MIST IN BACKGROUND
+    // =========================================================================
+    const cloudSprites: { sprite: THREE.Sprite; baseX: number; speed: number; phase: number }[] = [];
+    for (let i = 0; i < 20; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: cloudTex,
+        transparent: true,
+        opacity: 0.16 + Math.random() * 0.14,
+        depthWrite: false,
+        color: i % 2 === 0 ? 0xf0f2f5 : 0x6b7a8d,
+      });
+      const sprite = new THREE.Sprite(mat);
+      const x = (Math.random() - 0.5) * 10 - 0.5;
+      const y = (Math.random() - 0.5) * 4.5;
+      const z = -2.4 - Math.random() * 4.2;
+      const scale = 3.0 + Math.random() * 3.5;
+      sprite.position.set(x, y, z);
+      sprite.scale.set(scale * 1.7, scale * 0.8, 1);
+      scene.add(sprite);
+      cloudSprites.push({
+        sprite,
+        baseX: x,
+        speed: 0.08 + Math.random() * 0.12,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    // =========================================================================
+    // INDUSTRIAL AEROSPACE MATERIALS
+    // =========================================================================
+    const matCarbonMatte = new THREE.MeshPhysicalMaterial({
+      map: carbonTex,
+      bumpMap: carbonTex,
+      bumpScale: 0.004,
+      roughness: 0.42,
+      metalness: 0.15,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.35,
+    });
+
+    const matGunmetal = new THREE.MeshStandardMaterial({
+      color: 0x1e2430,
+      roughness: 0.28,
+      metalness: 0.9,
+    });
+
+    const matDarkAnodized = new THREE.MeshStandardMaterial({
+      color: 0x11151d,
+      roughness: 0.34,
+      metalness: 0.85,
+    });
+
+    const matMachinedSteel = new THREE.MeshStandardMaterial({
+      color: 0xa1aab8,
+      roughness: 0.18,
+      metalness: 0.95,
+    });
+
+    const matSiliconSteel = new THREE.MeshStandardMaterial({
+      color: 0x3b4252,
+      roughness: 0.4,
+      metalness: 0.84,
+    });
+
+    const matBurntCopper = new THREE.MeshStandardMaterial({
+      map: copperTex,
+      bumpMap: copperTex,
+      bumpScale: 0.012,
+      color: 0xb85d27,
+      roughness: 0.26,
+      metalness: 0.9,
+    });
+
+    const matN52Magnet = new THREE.MeshStandardMaterial({
+      color: 0x7c8594,
+      roughness: 0.14,
+      metalness: 0.96,
+    });
+
+    const matSiliconeWire = new THREE.MeshStandardMaterial({
+      color: 0x18181b,
+      roughness: 0.72,
+      metalness: 0.05,
+    });
+
+    const matHoleBore = new THREE.MeshStandardMaterial({
+      color: 0x05070a,
+      roughness: 0.9,
+      metalness: 0.1,
+    });
+
+    const matDjiShell = new THREE.MeshPhysicalMaterial({
+      color: 0x2b3242,
+      roughness: 0.44,
+      metalness: 0.34,
+      clearcoat: 0.32,
+      clearcoatRoughness: 0.38,
+    });
+
+    const matDjiAccentRed = new THREE.MeshStandardMaterial({
+      color: 0xd9485f,
+      roughness: 0.32,
+      metalness: 0.65,
+    });
+
+    const matLensGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x091326,
+      roughness: 0.04,
+      metalness: 0.15,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      reflectivity: 1.0,
+    });
+
+    // Helper: create a C1-continuous teardrop / stadium 2D shape in XY
+    function createTangentLinkShape(x1: number, r1: number, x2: number, r2: number) {
+      const shape = new THREE.Shape();
+      const dx = x2 - x1;
+      const dr = r2 - r1;
+      const theta = Math.PI / 2 + Math.asin(Math.max(-0.99, Math.min(0.99, dr / dx)));
+      shape.absarc(x1, 0, r1, -theta, theta, true);
+      shape.lineTo(x2 + r2 * Math.cos(theta), r2 * Math.sin(theta));
+      shape.absarc(x2, 0, r2, theta, -theta, true);
+      shape.closePath();
+      return shape;
+    }
+
+    // Helper: high-resolution monolithic sculpted DJI aerospace composite hull (+X nose -> -X tail)
+    // Smooth airfoil-profile fuselage with clean chamfered waist belt (zero protruding boxes/cameras)
+    function createDjiFuselageGeometry() {
+      const segsX = 48;
+      const segsLoop = 48;
+      const geo = new THREE.BufferGeometry();
+      const positions: number[] = [];
+      const indices: number[] = [];
+      const uvs: number[] = [];
+
+      for (let i = 0; i <= segsX; i++) {
+        const t = i / segsX; // 0 = nose (+0.60), 1 = tail (-0.76)
+        const x = 0.60 - t * 1.36;
+        // Sleek aerodynamic planform tapering cleanly into nose cone & tail boom deck
+        const env = Math.sin(Math.pow(t, 0.72) * Math.PI * 0.95 + 0.06);
+        const halfW = 0.065 + Math.max(0, env) * 0.275;
+        const hTop = 0.028 + Math.sin(Math.pow(t, 0.66) * Math.PI * 0.95 + 0.06) * 0.130;
+        const hBot = 0.024 + Math.sin(Math.pow(t, 0.78) * Math.PI * 0.92 + 0.08) * 0.082;
+
+        for (let j = 0; j <= segsLoop; j++) {
+          const u = j / segsLoop;
+          const phi = u * Math.PI * 2;
+          const cosP = Math.cos(phi);
+          const sinP = Math.sin(phi);
+          // Smooth aerodynamic superellipse cross-section
+          const powCos = Math.sign(cosP) * Math.pow(Math.abs(cosP), 0.80);
+          const powSin = Math.sign(sinP) * Math.pow(Math.abs(sinP), 0.80);
+          const z = powCos * halfW;
+          const dorsalRidge = sinP > 0 ? Math.pow(sinP, 4) * 0.018 * Math.max(0, env) : 0;
+          const y = (powSin >= 0 ? powSin * hTop : powSin * hBot) + dorsalRidge;
+          positions.push(x, y, z);
+          uvs.push(t, u);
+        }
+      }
+
+      for (let i = 0; i < segsX; i++) {
+        for (let j = 0; j < segsLoop; j++) {
+          const a = i * (segsLoop + 1) + j;
+          const b = (i + 1) * (segsLoop + 1) + j;
+          const c = (i + 1) * (segsLoop + 1) + (j + 1);
+          const d = i * (segsLoop + 1) + (j + 1);
+          indices.push(a, b, d, b, c, d);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    // =========================================================================
+    // PRECISION CAD ENTERPRISE MOTOR & DJI QUADCOPTER AIRFRAME
+    // =========================================================================
+    const assemblyRoot = new THREE.Group();
+    assemblyRoot.position.set(0.40, -0.02, 0);
+    assemblyRoot.rotation.set(0.24, -0.46, -0.04);
+    scene.add(assemblyRoot);
+
+    const motorX = 0.30;
+
+    // Master radial CAD datums (zero mismatched scales; concentric 0.008 air gap)
+    const R_STATOR_CORE = 0.145;
+    const R_STATOR_OUT = 0.238;
+    const R_MAG_IN = 0.246;
+    const R_BELL_IN = 0.258;
+    const R_BELL_OUT = 0.275;
+    const R_MOUNT_OUT = 0.278;
+
+    // -------------------------------------------------------------------------
+    // 1. HERO CARBON BOOM & COAXIAL AERODYNAMIC DJI BODY ATTACHMENT (MOTOR/ARM UNTOUCHED)
+    // -------------------------------------------------------------------------
+    const armBottom = new THREE.Group();
+
+    // Full-round tapered 3K carbon boom extending coaxially deep inside the fuselage shoulder
+    const boomMain = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.088, 0.104, 4.70, 36),
+      matCarbonMatte
+    );
+    boomMain.rotation.z = Math.PI / 2;
+    boomMain.position.set(-2.40, -0.088, 0);
+    armBottom.add(boomMain);
+
+    // Coaxial CNC Root Knuckle, Lock Collar & Flared Aero Shoulder Fairing — ALL locked strictly onto boom axis (z = 0)
+    const rootLockRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.114, 0.007, 12, 36),
+      matDjiAccentRed
+    );
+    rootLockRing.rotation.y = Math.PI / 2;
+    rootLockRing.position.set(-3.92, -0.088, 0);
+    armBottom.add(rootLockRing);
+
+    const rootKnuckle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.113, 0.120, 0.24, 36),
+      matGunmetal
+    );
+    rootKnuckle.rotation.z = Math.PI / 2;
+    rootKnuckle.position.set(-4.04, -0.088, 0);
+    armBottom.add(rootKnuckle);
+
+    // Smooth curved Lathe aerodynamic fairing boot flaring coaxially from CNC knuckle straight into hull wall
+    const fairingProfile = [
+      new THREE.Vector2(0.118, 0.0),
+      new THREE.Vector2(0.126, 0.06),
+      new THREE.Vector2(0.165, 0.17),
+      new THREE.Vector2(0.245, 0.30),
+      new THREE.Vector2(0.285, 0.36),
+    ];
+    const shoulderFairing = new THREE.Mesh(
+      new THREE.LatheGeometry(fairingProfile, 48),
+      matDjiShell
+    );
+    shoulderFairing.rotation.z = Math.PI / 2;
+    shoulderFairing.position.set(-4.12, -0.088, 0);
+    armBottom.add(shoulderFairing);
+
+    // Clean Aerodynamic DJI Composite Drone Body positioned so boom entry (-4.32, 0) embeds squarely into curved hull wall
+    const droneChassis = new THREE.Group();
+    droneChassis.position.set(-4.92, -0.088, -0.52);
+    droneChassis.rotation.y = 0.55;
+
+    // Monolithic sculpted aerodynamic DJI hull (zero camera lens / zero protruding boxes)
+    const djiHull = new THREE.Mesh(createDjiFuselageGeometry(), matDjiShell);
+    djiHull.scale.set(2.50, 2.30, 2.50);
+    droneChassis.add(djiHull);
+
+    // Subtle anodized waist accent trim ring hugging the aerodynamic equator
+    const waistTrim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.76, 0.012, 12, 64),
+      matGunmetal
+    );
+    waistTrim.rotation.x = Math.PI / 2;
+    waistTrim.scale.set(1.92, 0.96, 1.0);
+    waistTrim.position.set(-0.18, -0.015, 0);
+    droneChassis.add(waistTrim);
+
+    armBottom.add(droneChassis);
+
+    // Dual CNC clamp rings gripping boom end cleanly into the motor pod cradle
+    const podClamp = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.106, 0.106, 0.20, 36),
+      matGunmetal
+    );
+    podClamp.rotation.z = Math.PI / 2;
+    podClamp.position.set(-0.08, -0.088, 0);
+    armBottom.add(podClamp);
+
+    [-0.14, -0.02].forEach((cx) => {
+      const clampRib = new THREE.Mesh(
+        new THREE.TorusGeometry(0.106, 0.005, 10, 36),
+        matMachinedSteel
+      );
+      clampRib.rotation.y = Math.PI / 2;
+      clampRib.position.set(cx, -0.088, 0);
+      armBottom.add(clampRib);
+    });
+
+    // Sculpted teardrop CNC aluminum cradle smoothly flaring boom -> motor pod
+    const cradleShape = createTangentLinkShape(-0.06, 0.098, motorX, R_BELL_OUT - 0.003);
+    const cradleGeo = new THREE.ExtrudeGeometry(cradleShape, {
+      depth: 0.036,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      steps: 1,
+      bevelSize: 0.008,
+      bevelThickness: 0.008,
+      curveSegments: 40,
+    });
+    const cradleMesh = new THREE.Mesh(cradleGeo, matGunmetal);
+    cradleMesh.rotation.x = -Math.PI / 2;
+    // Extruded depth (0..0.036) + bevelThickness (±0.008) -> maps y from -0.108 to -0.056
+    cradleMesh.position.set(0, -0.100, 0);
+    armBottom.add(cradleMesh);
+
+    // 3 silicone ESC phase leads tucked cleanly inside lower pod wire channel from chassis socket
+    [-0.026, 0, 0.026].forEach((zPad) => {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.38, -0.088, zPad * 0.75),
+        new THREE.Vector3(-0.32, -0.088, zPad * 0.75),
+        new THREE.Vector3(-0.04, -0.084, zPad * 0.65),
+        new THREE.Vector3(motorX - 0.14, -0.064, zPad * 0.4),
+      ]);
+      const wire = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 24, 0.009, 10, false),
+        matSiliconeWire
+      );
+      armBottom.add(wire);
+    });
+
+    // Circular CNC Motor Seat, Cooling Base & Dual Bearing Race at motorX
+    const motorPodBase = new THREE.Group();
+    motorPodBase.position.set(motorX, -0.056, 0);
+
+    const mountProfile = [
+      new THREE.Vector2(0.052, -0.046),
+      new THREE.Vector2(0.240, -0.046),
+      new THREE.Vector2(R_MOUNT_OUT + 0.004, -0.024),
+      new THREE.Vector2(R_MOUNT_OUT, 0.0),
+      new THREE.Vector2(0.150, 0.0),
+      new THREE.Vector2(0.146, 0.006),
+      new THREE.Vector2(0.058, 0.006),
+      new THREE.Vector2(0.052, -0.046),
+    ];
+    const mountPlate = new THREE.Mesh(new THREE.LatheGeometry(mountProfile, 64), matGunmetal);
+    motorPodBase.add(mountPlate);
+
+    // Chamfered silver lower rim accent matching bell skirt OD
+    const baseTrim = new THREE.Mesh(
+      new THREE.TorusGeometry(R_MOUNT_OUT, 0.0032, 10, 64),
+      matMachinedSteel
+    );
+    baseTrim.rotation.x = Math.PI / 2;
+    baseTrim.position.y = -0.001;
+    motorPodBase.add(baseTrim);
+
+    // 4 Stator Mount Bolts on inner pedestal
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      const bolt = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.011, 0.011, 0.016, 6),
+        matMachinedSteel
+      );
+      bolt.position.set(Math.cos(a) * 0.105, 0.006, Math.sin(a) * 0.105);
+      motorPodBase.add(bolt);
+    }
+
+    // Stainless Ball Bearing Outer Race & Precision Balls
+    const bearingOuter = new THREE.Mesh(
+      new THREE.TorusGeometry(0.054, 0.010, 12, 32),
+      matMachinedSteel
+    );
+    bearingOuter.rotation.x = Math.PI / 2;
+    bearingOuter.position.y = 0.008;
+    motorPodBase.add(bearingOuter);
+    for (let b = 0; b < 10; b++) {
+      const ba = (b / 10) * Math.PI * 2;
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 10, 10), matMachinedSteel);
+      ball.position.set(Math.cos(ba) * 0.042, 0.008, Math.sin(ba) * 0.042);
+      motorPodBase.add(ball);
+    }
+
+    // Under-pod anodized finned heatsink cap
+    const lowerCap = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.15, 0.022, 36),
+      matDarkAnodized
+    );
+    lowerCap.position.y = -0.054;
+    motorPodBase.add(lowerCap);
+
+    armBottom.add(motorPodBase);
+    assemblyRoot.add(armBottom);
+
+    // -------------------------------------------------------------------------
+    // 2. 18-SLOT SILICON-STEEL STATOR & HIGH-FILL COPPER WINDINGS (statorGroup)
+    // -------------------------------------------------------------------------
+    const statorGroup = new THREE.Group();
+    statorGroup.position.set(motorX, 0, 0);
+
+    // Anodized inner stator hub collar seated flush on pedestal (y = -0.052 .. +0.032)
+    const statorInnerHub = new THREE.Mesh(
+      new THREE.CylinderGeometry(R_STATOR_CORE, R_STATOR_CORE, 0.084, 40),
+      matDarkAnodized
+    );
+    statorInnerHub.position.y = -0.010;
+    statorGroup.add(statorInnerHub);
+
+    // 7 Stacked Silicon-Steel Lamination Core Rings
+    for (let l = 0; l < 7; l++) {
+      const lam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.162, 0.162, 0.009, 44),
+        matSiliconSteel
+      );
+      lam.position.y = -0.046 + l * 0.012;
+      statorGroup.add(lam);
+    }
+
+    // 18 Precision T-Shoes & Tightly Wound Burnt-Copper Solenoid Coils
+    const numTeeth = 18;
+    for (let i = 0; i < numTeeth; i++) {
+      const angle = (i / numTeeth) * Math.PI * 2;
+      const toothGroup = new THREE.Group();
+      toothGroup.rotation.y = angle;
+
+      // Radial tooth stem (r = 0.156 .. 0.224)
+      const toothArm = new THREE.Mesh(
+        new THREE.BoxGeometry(0.068, 0.078, 0.022),
+        matSiliconSteel
+      );
+      toothArm.position.set(0.190, -0.010, 0);
+      toothGroup.add(toothArm);
+
+      // Outer stator pole shoe ending cleanly at exact R_STATOR_OUT (0.238)
+      const toothShoe = new THREE.Mesh(
+        new THREE.BoxGeometry(0.014, 0.084, 0.056),
+        matSiliconSteel
+      );
+      toothShoe.position.set(R_STATOR_OUT - 0.007, -0.010, 0);
+      toothGroup.add(toothShoe);
+
+      // 5 Tightly Stacked Enamel-Copper Turns (confined inside shoe OD)
+      for (let w = 0; w < 5; w++) {
+        const loop = new THREE.Mesh(
+          new THREE.TorusGeometry(0.027, 0.0075, 10, 20),
+          matBurntCopper
+        );
+        loop.rotation.y = Math.PI / 2;
+        loop.scale.set(1.05, 1.55, 1.0);
+        loop.position.set(0.166 + w * 0.012, -0.010, 0);
+        toothGroup.add(loop);
+      }
+      statorGroup.add(toothGroup);
+    }
+
+    // Flush Precision Titanium Motor Shaft (y = -0.072 .. +0.052; hidden cleanly inside prop cap)
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.026, 0.026, 0.124, 28),
+      matMachinedSteel
+    );
+    shaft.position.y = -0.010;
+    statorGroup.add(shaft);
+    assemblyRoot.add(statorGroup);
+
+    // -------------------------------------------------------------------------
+    // 3. UNIFIED SNUG-FIT ROTOR BELL + FOLDING PROPELLER (rotorPropAssembly)
+    // -------------------------------------------------------------------------
+    const rotorPropAssembly = new THREE.Group();
+    rotorPropAssembly.position.set(motorX, 0, 0);
+
+    const motorBell = new THREE.Group();
+
+    // Precision CNC Outrunner Bell Jacket: R_BELL_IN (0.258) .. R_BELL_OUT (0.275)
+    // Skirt bottom (-0.052) sits 0.004 above mount plate (-0.056) for a flush seamless silhouette
+    const skirtProfile = [
+      new THREE.Vector2(R_BELL_IN, -0.052),
+      new THREE.Vector2(R_BELL_OUT, -0.052),
+      new THREE.Vector2(R_BELL_OUT, 0.034),
+      new THREE.Vector2(R_BELL_OUT - 0.016, 0.050),
+      new THREE.Vector2(0.205, 0.050),
+      new THREE.Vector2(0.205, 0.038),
+      new THREE.Vector2(R_BELL_IN, 0.036),
+      new THREE.Vector2(R_BELL_IN, -0.052),
+    ];
+    const bellSkirt = new THREE.Mesh(new THREE.LatheGeometry(skirtProfile, 72), matDarkAnodized);
+    motorBell.add(bellSkirt);
+
+    // Machined silver top bevel ring
+    const bellRim = new THREE.Mesh(
+      new THREE.TorusGeometry(R_BELL_OUT - 0.008, 0.0032, 10, 72),
+      matMachinedSteel
+    );
+    bellRim.rotation.x = Math.PI / 2;
+    bellRim.position.y = 0.042;
+    motorBell.add(bellRim);
+
+    // Central CNC Rotor Hub (supports prop hub seamlessly at y = +0.054)
+    const bellHub = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.096, 0.104, 0.022, 40),
+      matGunmetal
+    );
+    bellHub.position.y = 0.043;
+    motorBell.add(bellHub);
+
+    // 6 Angled Turbine Cooling Spokes linking bellHub -> outer rim
+    for (let s = 0; s < 6; s++) {
+      const sa = (s / 6) * Math.PI * 2;
+      const spoke = new THREE.Mesh(
+        new THREE.BoxGeometry(0.120, 0.012, 0.026),
+        matGunmetal
+      );
+      spoke.position.set(Math.cos(sa) * 0.154, 0.043, Math.sin(sa) * 0.154);
+      spoke.rotation.y = -sa;
+      spoke.rotation.x = 0.16;
+      motorBell.add(spoke);
+    }
+
+    // 20 N52 Neodymium Arc Magnets at r = 0.252 (inner face R_MAG_IN = 0.246 -> 0.008 air gap from stator!)
+    for (let m = 0; m < 20; m++) {
+      const ma = (m / 20) * Math.PI * 2;
+      const mag = new THREE.Mesh(
+        new THREE.BoxGeometry(0.012, 0.078, 0.062),
+        matN52Magnet
+      );
+      mag.position.set(Math.cos(ma) * (R_MAG_IN + 0.006), -0.008, Math.sin(ma) * (R_MAG_IN + 0.006));
+      mag.rotation.y = -ma;
+      motorBell.add(mag);
+    }
+    rotorPropAssembly.add(motorBell);
+
+    // -------------------------------------------------------------------------
+    // 4. FUSED FOLDING CARBON-FIBER PROPELLER (SEATED FLUSH ON BELL HUB y = 0.052)
+    // -------------------------------------------------------------------------
+    function createFoldingBladeGeometry() {
+      const length = 2.46;
+      const segsLength = 34;
+      const segsChord = 14;
+      const geo = new THREE.BufferGeometry();
+      const positions: number[] = [];
+      const indices: number[] = [];
+      const uvs: number[] = [];
+
+      for (let i = 0; i <= segsLength; i++) {
+        const t = i / segsLength;
+        // Start blade root cleanly inside the pivot pin at r = 0.068 (zero root gap!)
+        const r = 0.068 + t * length;
+        const rootBlend = Math.min(1, t / 0.08);
+        const aeroChord = 0.155 + Math.sin(t * Math.PI * 0.85) * 0.165 - t * 0.060;
+        const chord = 0.064 * (1 - rootBlend) + aeroChord * rootBlend;
+        const pitch = (19 - t * 13) * (Math.PI / 180) * rootBlend;
+        const sweep = Math.pow(t, 2.3) * 0.14;
+        const thickness = 0.022 * (1 - rootBlend) + (chord * (0.14 - t * 0.08)) * rootBlend;
+
+        for (let j = 0; j <= segsChord; j++) {
+          const u = j / segsChord;
+          const theta = u * Math.PI * 2;
+          const xLocal = Math.cos(theta) * (chord * 0.5);
+          const yLocal = Math.sin(theta) * thickness * (Math.cos(theta) > 0 ? 1.15 : 0.65);
+
+          const zRot = xLocal * Math.cos(pitch) - yLocal * Math.sin(pitch) + sweep;
+          const yRot = xLocal * Math.sin(pitch) + yLocal * Math.cos(pitch);
+
+          positions.push(r, yRot, zRot);
+          uvs.push(t * 2, u);
+        }
+      }
+
+      for (let i = 0; i < segsLength; i++) {
+        for (let j = 0; j < segsChord; j++) {
+          const a = i * (segsChord + 1) + j;
+          const b = (i + 1) * (segsChord + 1) + j;
+          const c = (i + 1) * (segsChord + 1) + (j + 1);
+          const d = i * (segsChord + 1) + (j + 1);
+          indices.push(a, b, d, b, c, d);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const propGroup = new THREE.Group();
+    // Fused directly onto bellHub top (y = 0.054) with slight overlap for zero air gap
+    propGroup.position.set(0, 0.063, 0);
+
+    // Sculpted stadium CNC prop clevis bracket gripping both blade roots
+    const clevisShape = createTangentLinkShape(-0.082, 0.032, 0.082, 0.032);
+    const clevisGeo = new THREE.ExtrudeGeometry(clevisShape, {
+      depth: 0.018,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      steps: 1,
+      bevelSize: 0.005,
+      bevelThickness: 0.004,
+      curveSegments: 24,
+    });
+    const propAdapter = new THREE.Mesh(clevisGeo, matGunmetal);
+    propAdapter.rotation.x = -Math.PI / 2;
+    propAdapter.position.y = -0.009;
+    propGroup.add(propAdapter);
+
+    // Dual titanium folding pivot shoulder pins
+    [-0.082, 0.082].forEach((xPin) => {
+      const pin = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.013, 0.013, 0.034, 16),
+        matMachinedSteel
+      );
+      pin.position.set(xPin, 0.001, 0);
+      propGroup.add(pin);
+    });
+
+    const bladeGeo = createFoldingBladeGeometry();
+    const bladeA = new THREE.Mesh(bladeGeo, matCarbonMatte);
+    propGroup.add(bladeA);
+
+    const bladeB = new THREE.Mesh(bladeGeo, matCarbonMatte);
+    bladeB.rotation.y = Math.PI;
+    propGroup.add(bladeB);
+
+    // Flush anodized top prop retaining cap + 4 stainless M3 hex screws + dark center bore
+    const capPlate = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.068, 0.075, 0.014, 36),
+      matDarkAnodized
+    );
+    capPlate.position.y = 0.016;
+    propGroup.add(capPlate);
+
+    const centerBore = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.015, 0.015, 0.004, 24),
+      matHoleBore
+    );
+    centerBore.position.y = 0.022;
+    propGroup.add(centerBore);
+
+    for (let h = 0; h < 4; h++) {
+      const ha = (h / 4) * Math.PI * 2 + Math.PI / 4;
+      const hx = Math.cos(ha) * 0.048;
+      const hz = Math.sin(ha) * 0.048;
+      const bolt = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.008, 0.008, 0.018, 6),
+        matMachinedSteel
+      );
+      bolt.position.set(hx, 0.019, hz);
+      propGroup.add(bolt);
+    }
+    rotorPropAssembly.add(propGroup);
+    assemblyRoot.add(rotorPropAssembly);
+
+    // =========================================================================
+    // ROTOR DOWNWASH & HELICAL VORTEX PARTICLE PHYSICS
+    // =========================================================================
+    const downwashCount = 160;
+    const dwPositions = new Float32Array(downwashCount * 3);
+    const dwVelocities: { vy: number; angle: number; radius: number; life: number; maxLife: number }[] = [];
+
+    function resetDownwashParticle(idx: number, randomLife = false) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 0.38 + Math.random() * 1.15;
+      // Spawn slipstream strictly below the motor & carbon arm so particles never smudge the boom or body
+      const yStart = -0.22 - Math.random() * 0.08;
+      dwPositions[idx * 3] = motorX + Math.cos(angle) * radius;
+      dwPositions[idx * 3 + 1] = yStart - (randomLife ? Math.random() * 1.25 : 0);
+      dwPositions[idx * 3 + 2] = Math.sin(angle) * radius;
+
+      dwVelocities[idx] = {
+        vy: -(0.022 + (1 - radius / 1.65) * 0.020),
+        angle,
+        radius,
+        life: randomLife ? Math.random() * 75 : 0,
+        maxLife: 60 + Math.random() * 40,
+      };
+    }
+
+    for (let i = 0; i < downwashCount; i++) {
+      resetDownwashParticle(i, true);
+    }
+
+    const dwGeo = new THREE.BufferGeometry();
+    dwGeo.setAttribute('position', new THREE.BufferAttribute(dwPositions, 3));
+
+    const dwMat = new THREE.PointsMaterial({
+      map: snowTex,
+      size: 0.068,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      color: 0xcbd5e1,
+    });
+
+    const downwashPoints = new THREE.Points(dwGeo, dwMat);
+    assemblyRoot.add(downwashPoints);
+
+    // =========================================================================
+    // CURSOR-REACTIVE ATMOSPHERIC SNOW PARTICLE PHYSICS (BEHIND DRONE SILHOUETTE)
+    // =========================================================================
+    const snowCount = 320;
+    const snowPositions = new Float32Array(snowCount * 3);
+    const snowBaseVel: { vx: number; vy: number; vz: number; phase: number }[] = [];
+    const snowCurVel: { vx: number; vy: number; vz: number }[] = [];
+
+    for (let i = 0; i < snowCount; i++) {
+      // Place atmospheric snow cleanly behind the CAD foreground (z = -1.6 to -4.8) so zero bright dots distract over the boom/motor
+      const zVal = -1.6 - Math.random() * 3.2;
+      snowPositions[i * 3] = (Math.random() - 0.5) * 9.5;
+      snowPositions[i * 3 + 1] = (Math.random() - 0.5) * 5.2;
+      snowPositions[i * 3 + 2] = zVal;
+
+      snowBaseVel.push({
+        vx: (Math.random() - 0.5) * 0.0022,
+        vy: -(0.0028 + Math.random() * 0.0045),
+        vz: 0,
+        phase: Math.random() * Math.PI * 2,
+      });
+      snowCurVel.push({ vx: 0, vy: 0, vz: 0 });
+    }
+
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+
+    const snowMat = new THREE.PointsMaterial({
+      map: snowTex,
+      size: 0.048,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      color: 0xf0f2f5,
+    });
+
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    scene.add(snowPoints);
+
+    const cursor3D = new THREE.Vector3(999, 999, 0);
+    const prevCursor3D = new THREE.Vector3(999, 999, 0);
+    const cursorVel = new THREE.Vector3(0, 0, 0);
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    const interactPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+
+    // =========================================================================
+    // GSAP SCROLLTRIGGER UNRAVELING ANIMATION
+    // =========================================================================
+    const state = { progress: 0 };
+    const heroSection = document.getElementById('hero');
+
+    if (heroSection) {
+      gsap.to(state, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroSection,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.9,
+        },
+      });
+    }
+
+    let mouseX = 0;
+    let mouseY = 0;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.14;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.09;
+
+        const rect = canvas.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hit = new THREE.Vector3();
+        if (raycaster.ray.intersectPlane(interactPlane, hit)) {
+          if (prevCursor3D.x < 900) {
+            cursorVel.subVectors(hit, prevCursor3D).clampLength(0, 0.25);
+          }
+          prevCursor3D.copy(hit);
+          cursor3D.copy(hit);
+        }
+      },
+      { passive: true }
+    );
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const p = state.progress;
+
+      assemblyRoot.position.y = -0.02 + Math.sin(t * 1.2) * 0.022;
+      assemblyRoot.rotation.y += (-0.46 + mouseX + p * 0.24 - assemblyRoot.rotation.y) * 0.06;
+      assemblyRoot.rotation.x += (0.24 + mouseY + p * 0.1 - assemblyRoot.rotation.x) * 0.06;
+
+      // Spin unified Rotor Bell + Propeller together with raised leading edge advancing into airflow (positive downward thrust)
+      const thrustFactor = 1 - p * 0.72;
+      rotorPropAssembly.rotation.y -= 0.045 * thrustFactor;
+
+      // Update Rotor Downwash Particle Physics
+      dwMat.opacity = 0.30 * thrustFactor;
+      const posAttr = dwGeo.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < downwashCount; i++) {
+        const v = dwVelocities[i];
+        v.life += 1;
+        v.angle += 0.028 * thrustFactor;
+        v.radius += 0.004 * thrustFactor;
+        const yNext = posAttr.getY(i) + v.vy * (0.35 + 0.65 * thrustFactor);
+
+        posAttr.setXYZ(
+          i,
+          motorX + Math.cos(v.angle) * v.radius,
+          yNext,
+          Math.sin(v.angle) * v.radius
+        );
+
+        if (v.life > v.maxLife || yNext < -1.8) {
+          resetDownwashParticle(i, false);
+        }
+      }
+      posAttr.needsUpdate = true;
+
+      // Clean mechanical unravel: Stator stays seated on CNC cradle; unified Rotor+Propeller lifts smoothly to reveal windings & magnets
+      rotorPropAssembly.position.y = p * 0.50;
+
+      cloudSprites.forEach((c) => {
+        c.sprite.position.x = c.baseX + Math.sin(t * c.speed + c.phase) * 0.45;
+      });
+
+      // Update Cursor-Reactive Snow Particle Physics
+      const snowAttr = snowGeo.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < snowCount; i++) {
+        let x = snowAttr.getX(i);
+        let y = snowAttr.getY(i);
+        const z = snowAttr.getZ(i);
+        const bv = snowBaseVel[i];
+        const cv = snowCurVel[i];
+
+        const dx = x - cursor3D.x;
+        const dy = y - cursor3D.y;
+        const distSq = dx * dx + dy * dy;
+        const radius = 1.25;
+        if (distSq < radius * radius && distSq > 0.0001) {
+          const dist = Math.sqrt(distSq);
+          const force = (1 - dist / radius) * 0.018;
+          cv.vx += (dx / dist) * force + cursorVel.x * 0.09 * (1 - dist / radius);
+          cv.vy += (dy / dist) * force + cursorVel.y * 0.09 * (1 - dist / radius);
+        }
+
+        cv.vx *= 0.94;
+        cv.vy *= 0.94;
+
+        x += bv.vx + Math.sin(t * 0.8 + bv.phase) * 0.0018 + cv.vx;
+        y += bv.vy + cv.vy;
+
+        if (y < -2.8) y = 2.8;
+        if (y > 2.9) y = -2.7;
+        if (x < -4.8) x = 4.8;
+        if (x > 4.8) x = -4.8;
+
+        snowAttr.setXYZ(i, x, y, z);
+      }
+      snowAttr.needsUpdate = true;
+      cursorVel.multiplyScalar(0.85);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (!wrapper) return;
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    });
+    resizeObserver.observe(wrapper);
+  }
+  });
+</script>

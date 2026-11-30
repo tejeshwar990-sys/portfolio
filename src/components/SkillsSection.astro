@@ -1,0 +1,101 @@
+---
+const skillCategories = [
+  {
+    title: 'UAS / Drone Operations',
+    items: [
+      'Multirotor & Fixed-Wing Flight Ops',
+      'Manual & Autonomous VLOS Operations',
+      'Pre-flight & Post-flight Inspection',
+      'RTK / PPK Survey Capture',
+      'DGCA Drone Rules 2021 Compliance',
+    ],
+  },
+  {
+    title: 'Build & Hardware',
+    items: [
+      'Multirotor Assembly & FC Setup',
+      'GPS / Receiver Integration (SBUS/iBUS)',
+      'EDF Propulsion & Servo Thrust Vectoring',
+      'LiPo Power Management Systems',
+      'Fusion 360 CAD & 3D Printing (LW-PLA)',
+    ],
+  },
+  {
+    title: 'Testing & Repair',
+    items: [
+      'Thrust Stand Testing & Evaluation',
+      'Flight Log Analysis & Diagnostics',
+      'BLDC Motor Repair',
+      'LiPo / Li-ion Battery Pack Repair (Cell Replacement)',
+      'Wiring & Connector Fabrication',
+    ],
+  },
+  {
+    title: 'Software & Scripting',
+    items: [
+      'Fusion 360 (CAD Modeling)',
+      'Python (Airfoil & Coordinate Scripting)',
+      'Arduino Nano Microcontrollers',
+      'Microsoft Office Suite',
+    ],
+  },
+];
+---
+
+<section id="skills" class="py-24 bg-cloud">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+      <span class="text-xs font-bold tracking-[0.2em] uppercase text-aspen">Expertise &amp; Tools</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-2">
+        Technical Skill Matrix
+      </h2>
+    </div>
+
+    <!-- 4-Column Skill Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      {skillCategories.map((cat) => (
+        <div class="bg-white rounded-2xl p-7 border border-cloud-dark shadow-sm hover:border-aspen/40 transition-all reveal-on-scroll">
+          <div class="w-10 h-10 rounded-xl bg-navy text-aspen flex items-center justify-center mb-5 font-display font-bold text-sm">
+            //
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy mb-4">{cat.title}</h3>
+          <ul class="space-y-2.5 text-sm text-slate-muted">
+            {cat.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-aspen mt-2 shrink-0"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Education Block -->
+    <div class="bg-white rounded-2xl p-8 sm:p-10 border border-cloud-dark shadow-sm reveal-on-scroll">
+      <h3 class="font-display text-xl font-bold text-navy mb-6 flex items-center gap-2.5">
+        <span class="w-2 h-6 rounded-full bg-aspen"></span>
+        Academic Foundations
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="pl-5 border-l-2 border-navy">
+          <span class="text-xs font-bold uppercase tracking-wider text-aspen">2022 — 2025</span>
+          <h4 class="font-display text-lg font-bold text-navy mt-1">B.Sc. Aeronautical Science</h4>
+          <p class="text-sm text-slate-muted mt-1">
+            Vels Institute of Science, Technology &amp; Advanced Studies (VISTAS), Chennai
+          </p>
+          <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-cloud text-navy text-xs font-semibold">
+            CGPA: 7.10 / 10
+          </span>
+        </div>
+        <div class="pl-5 border-l-2 border-cloud-dark">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-muted">2021 — 2022</span>
+          <h4 class="font-display text-lg font-bold text-navy mt-1">12th Grade — Biology with Mathematics</h4>
+          <p class="text-sm text-slate-muted mt-1">
+            The National IT International Matriculation Higher Secondary School, Chennai
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

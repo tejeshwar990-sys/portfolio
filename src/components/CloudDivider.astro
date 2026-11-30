@@ -1,0 +1,153 @@
+---
+interface Props {
+  from?: 'navy' | 'cloud';
+  to?: 'navy' | 'cloud';
+}
+
+const { from = 'navy', to = 'cloud' } = Astro.props;
+
+const fromHex = from === 'navy' ? '#1B2A4A' : '#F0F2F5';
+const toHex = to === 'navy' ? '#1B2A4A' : '#F0F2F5';
+const gradientStyle =
+  from === 'navy'
+    ? 'background: linear-gradient(180deg, #1B2A4A 0%, #314366 34%, #8E9BAE 68%, #F0F2F5 100%);'
+    : 'background: linear-gradient(180deg, #F0F2F5 0%, #8E9BAE 32%, #314366 66%, #1B2A4A 100%);';
+---
+
+<div
+  class="cloud-divider-band relative w-full h-40 md:h-52 overflow-hidden pointer-events-none select-none"
+  data-from={from}
+  data-to={to}
+  style={gradientStyle}
+>
+  <!-- Continuous Atmospheric Fog Canvas (Particle Mist) -->
+  <canvas class="cloud-particle-canvas absolute inset-0 w-full h-full block"></canvas>
+
+  <!-- Soft Top & Bottom Seamless Edge Feathering (eliminates any visible seam) -->
+  <div
+    class="absolute inset-x-0 top-0 h-16 pointer-events-none"
+    style={`background: linear-gradient(180deg, ${fromHex} 0%, transparent 100%);`}
+  ></div>
+  <div
+    class="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+    style={`background: linear-gradient(0deg, ${toHex} 0%, transparent 100%);`}
+  ></div>
+</div>
+
+<script>
+  import { onVaultReady } from '../utils/vault';
+
+  onVaultReady(() => {
+    // Initialize lightweight GPU-friendly particle fog on each divider band
+    const bands = document.querySelectorAll<HTMLElement>('.cloud-divider-band');
+
+    bands.forEach((band) => {
+    if (band.dataset.initialized === 'true') return;
+    band.dataset.initialized = 'true';
+
+    const canvas = band.querySelector<HTMLCanvasElement>('.cloud-particle-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const from = band.dataset.from || 'navy';
+    const to = band.dataset.to || 'cloud';
+
+    let w = (canvas.width = band.clientWidth || window.innerWidth);
+    let h = (canvas.height = band.clientHeight || 180);
+
+    // Pre-render a soft radial mist sprite for 60fps performance
+    const spriteSize = 128;
+    const sprite = document.createElement('canvas');
+    sprite.width = spriteSize;
+    sprite.height = spriteSize;
+    const sCtx = sprite.getContext('2d')!;
+    const grad = sCtx.createRadialGradient(
+      spriteSize / 2,
+      spriteSize / 2,
+      4,
+      spriteSize / 2,
+      spriteSize / 2,
+      spriteSize / 2
+    );
+    if (to === 'cloud' || from === 'cloud') {
+      grad.addColorStop(0, 'rgba(240, 242, 245, 0.34)');
+      grad.addColorStop(0.45, 'rgba(107, 122, 141, 0.18)');
+      grad.addColorStop(1, 'rgba(27, 42, 74, 0)');
+    } else {
+      grad.addColorStop(0, 'rgba(107, 122, 141, 0.30)');
+      grad.addColorStop(1, 'rgba(27, 42, 74, 0)');
+    }
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, spriteSize, spriteSize);
+
+    interface MistParticle {
+      x: number;
+      y: number;
+      rx: number;
+      ry: number;
+      vx: number;
+      vy: number;
+      alpha: number;
+      phase: number;
+    }
+
+    const particles: MistParticle[] = [];
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * (w + 200) - 100,
+        y: h * 0.15 + Math.random() * (h * 0.7),
+        rx: 140 + Math.random() * 200,
+        ry: 55 + Math.random() * 65,
+        vx: (Math.random() * 0.25 + 0.08) * (i % 2 === 0 ? 1 : -1),
+        vy: (Math.random() - 0.5) * 0.06,
+        alpha: 0.48 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    let isVisible = false;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? false;
+      },
+      { threshold: 0.01 }
+    );
+    obs.observe(band);
+
+    let time = 0;
+    function render() {
+      requestAnimationFrame(render);
+      if (!isVisible) return;
+
+      time += 0.012;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy + Math.sin(time + p.phase) * 0.08;
+
+        if (p.x - p.rx > w + 100) p.x = -p.rx - 50;
+        if (p.x + p.rx < -100) p.x = w + p.rx + 50;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.drawImage(sprite, p.x - p.rx, p.y - p.ry, p.rx * 2, p.ry * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    render();
+
+    window.addEventListener(
+      'resize',
+      () => {
+        w = canvas.width = band.clientWidth || window.innerWidth;
+        h = canvas.height = band.clientHeight || 180;
+      },
+      { passive: true }
+    );
+  });
+  });
+</script>

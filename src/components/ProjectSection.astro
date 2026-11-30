@@ -1,0 +1,232 @@
+---
+---
+
+<section id="projects" class="py-24 bg-cloud">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-14 reveal-on-scroll">
+      <span class="text-xs font-bold tracking-[0.2em] uppercase text-aspen">UAV Build &amp; Technical Projects</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-2">
+        Final Year Capstone Project
+      </h2>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-cloud-dark shadow-sm overflow-hidden reveal-on-scroll">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Media Gallery -->
+        <div class="lg:col-span-6 p-6 sm:p-8 bg-navy-dark flex flex-col justify-between">
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-navy border border-white/10">
+            <img
+              id="project-main-img"
+              src="/assets/stealth_uav.jpg"
+              alt="Fixed-Wing College UAV Concept Design Rendering"
+              class="w-full h-full object-cover"
+            />
+            <iframe
+              id="project-main-video"
+              src=""
+              class="hidden w-full h-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+
+            <div class="absolute top-3 left-3 flex flex-wrap gap-2 pointer-events-none">
+              <span class="px-2.5 py-1 rounded-md bg-navy-dark/85 backdrop-blur-sm text-[11px] font-semibold text-white border border-white/15">
+                Concept Design &amp; Prototype
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-aspen/90 text-[11px] font-semibold text-white">
+                Team Lead · 2024–2025
+              </span>
+            </div>
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="grid grid-cols-4 gap-3 mt-4">
+            <button
+              type="button"
+              class="proj-thumb active relative aspect-video rounded-lg overflow-hidden border-2 border-aspen focus:outline-none"
+              data-type="image"
+              data-src="/assets/stealth_uav.jpg"
+            >
+              <img src="/assets/stealth_uav.jpg" alt="Airframe Parts" class="w-full h-full object-cover" />
+            </button>
+            <button
+              type="button"
+              class="proj-thumb relative aspect-video rounded-lg overflow-hidden border-2 border-transparent hover:border-white/40 focus:outline-none"
+              data-type="image"
+              data-src="/assets/stealth_uav_beach.jpg"
+            >
+              <img src="/assets/stealth_uav_beach.jpg" alt="Beach Flight Inspection" class="w-full h-full object-cover" />
+            </button>
+            <button
+              type="button"
+              class="proj-thumb relative aspect-video rounded-lg overflow-hidden border-2 border-transparent hover:border-white/40 focus:outline-none group"
+              data-type="video"
+              data-src="https://www.youtube.com/embed/fFX-iTLMTro?enablejsapi=1"
+            >
+              <img src="/assets/stealth_uav_beach.jpg" alt="Flight Video 1" class="w-full h-full object-cover opacity-75" />
+              <span class="absolute inset-0 flex items-center justify-center bg-navy-dark/40 group-hover:bg-aspen/40 transition-colors">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="proj-thumb relative aspect-video rounded-lg overflow-hidden border-2 border-transparent hover:border-white/40 focus:outline-none group"
+              data-type="video"
+              data-src="https://www.youtube.com/embed/VwtMxDT1YuM?enablejsapi=1"
+            >
+              <img src="/assets/stealth_uav.jpg" alt="Flight Video 2" class="w-full h-full object-cover opacity-75" />
+              <span class="absolute inset-0 flex items-center justify-center bg-navy-dark/40 group-hover:bg-aspen/40 transition-colors">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Specs & Tabs -->
+        <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy">
+            College Project — 3D Printed Concept UAV
+          </h3>
+          <p class="text-sm text-slate-muted mt-1 mb-4">
+            Vels Institute of Science, Technology &amp; Advanced Studies (VISTAS), Chennai
+          </p>
+          <p class="text-slate-dark leading-relaxed mb-8">
+            Led a multidisciplinary student team through the concept design, CAD modeling, structural optimization, additive manufacturing, and flight testing of a fixed-wing college UAV concept airframe.
+          </p>
+
+          <!-- Tabs -->
+          <div class="flex gap-2 border-b border-cloud-dark pb-3 mb-6">
+            <button
+              type="button"
+              class="spec-tab px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-navy text-white transition-all"
+              data-target="spec-structure"
+            >
+              Structure
+            </button>
+            <button
+              type="button"
+              class="spec-tab px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-cloud text-slate-muted hover:text-navy transition-all"
+              data-target="spec-propulsion"
+            >
+              Propulsion
+            </button>
+            <button
+              type="button"
+              class="spec-tab px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-cloud text-slate-muted hover:text-navy transition-all"
+              data-target="spec-control"
+            >
+              Control
+            </button>
+          </div>
+
+          <div id="spec-structure" class="spec-panel space-y-3 text-sm text-slate-dark">
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>CAD Designed:</strong> Modeled in Fusion 360 using Python aerodynamic &amp; airfoil coordinate scripts.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Material:</strong> LW-PLA (Lightweight PLA) 3D-printed airframe.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Infill Optimization:</strong> 3% Gyroid infill for maximum structural rigidity at 704g all-up weight.</span>
+            </div>
+          </div>
+
+          <div id="spec-propulsion" class="spec-panel hidden space-y-3 text-sm text-slate-dark">
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Powerplant:</strong> Dual 40mm 5000KV Electric Ducted Fans (EDF).</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Combined Static Thrust:</strong> ~1000g static thrust at 704g AUW (Thrust-to-Weight ratio ≈ 1.4).</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Testing:</strong> Bench thrust stand validation and LiPo power system tuning.</span>
+            </div>
+          </div>
+
+          <div id="spec-control" class="spec-panel hidden space-y-3 text-sm text-slate-dark">
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Thrust Vectoring:</strong> Manual 2D mechanical thrust vectoring assembly.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Actuation:</strong> High-speed metal-gear servos for enhanced pitch/yaw control authority.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-aspen font-bold">›</span>
+              <span><strong>Flight Validation:</strong> Supervised flight testing, manual tuning, and safety evaluation.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onVaultReady } from '../utils/vault';
+
+  onVaultReady(() => {
+    // Media Switcher
+    const thumbs = document.querySelectorAll<HTMLButtonElement>('.proj-thumb');
+    const mainImg = document.getElementById('project-main-img') as HTMLImageElement | null;
+    const mainVid = document.getElementById('project-main-video') as HTMLIFrameElement | null;
+
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        thumbs.forEach((b) => {
+          b.classList.remove('border-aspen');
+          b.classList.add('border-transparent');
+        });
+        btn.classList.add('border-aspen');
+        btn.classList.remove('border-transparent');
+
+        const type = btn.dataset.type;
+        const src = btn.dataset.src || '';
+
+        if (type === 'image' && mainImg && mainVid) {
+          mainVid.src = '';
+          mainVid.classList.add('hidden');
+          mainImg.src = src;
+          mainImg.classList.remove('hidden');
+        } else if (type === 'video' && mainImg && mainVid) {
+          mainImg.classList.add('hidden');
+          mainVid.src = src;
+          mainVid.classList.remove('hidden');
+        }
+      });
+    });
+
+    // Spec Tabs
+    const specTabs = document.querySelectorAll<HTMLButtonElement>('.spec-tab');
+    const specPanels = document.querySelectorAll<HTMLElement>('.spec-panel');
+
+    specTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.target;
+        specTabs.forEach((t) => {
+          t.classList.remove('bg-navy', 'text-white');
+          t.classList.add('bg-cloud', 'text-slate-muted', 'hover:text-navy');
+        });
+        tab.classList.add('bg-navy', 'text-white');
+        tab.classList.remove('bg-cloud', 'text-slate-muted', 'hover:text-navy');
+
+        specPanels.forEach((p) => p.classList.add('hidden'));
+        if (targetId) {
+          document.getElementById(targetId)?.classList.remove('hidden');
+        }
+      });
+    });
+  });
+</script>
